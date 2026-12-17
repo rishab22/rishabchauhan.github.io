@@ -80,6 +80,7 @@
 
   /* sections */
   section{padding:56px 0 8px}
+  section,.case,#builds,#top{scroll-margin-top:72px}
   .cmd{font-size:15px;margin-bottom:22px;color:var(--dim)}
   .cmd .u{color:var(--green)} .cmd .p{color:var(--blue)}
   .cmd b{color:var(--text);font-weight:500}
@@ -598,7 +599,7 @@
         <div class="line"><span><span class="g">visitor@rishab</span>:<span class="b">~</span>$</span><input id="termIn" autocomplete="off" spellcheck="false" aria-label="Type a command"></div>
       </div>
     </div>
-    <p class="hint">try: <code>help</code> · <code>whoami</code> · <code>skills</code> · <code>projects</code> · <code>contact</code> · <code>sudo hire rishab</code></p>
+    <p class="hint">try: <code>help</code> · <code>whoami</code> · <code>projects</code> · <code>cd work</code> · <code>cd skills</code> · <code>sudo hire rishab</code></p>
   </section>
 
   <!-- CONTACT -->
@@ -714,16 +715,25 @@
   var out = document.getElementById('termOut'), inp = document.getElementById('termIn'), body = document.getElementById('termBody');
   var hist = [], hi = 0;
   function print(text, cls){ var d = document.createElement('div'); if(cls) d.className = cls; d.textContent = text; out.appendChild(d); }
+  function go(id){ var el = document.getElementById(id); if(!el) return; el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'}); }
+  function link(label, id, cls){ var d = document.createElement('div'); var a = document.createElement('a'); a.href = '#' + id; a.className = cls || 'c'; a.textContent = label; a.addEventListener('click', function(e){ e.preventDefault(); go(id); }); d.appendChild(a); out.appendChild(d); }
+  var places = {home:'top', about:'about', services:'services', work:'work', projects:'work', experience:'experience', skills:'skills', contact:'contact', acconnex:'cs-acconnex', icelandair:'cs-icelandair', 'icelandair-platform':'cs-icelandair', avenue:'cs-avenue', 'project-avenue':'cs-avenue', builds:'builds'};
+  function cd(target){
+    var t = (target || '').replace(/^\.?\/?~?\/?/, '').replace(/\/$/, '').toLowerCase();
+    if(!t){ print('usage: cd <section>   e.g. cd work, cd skills, cd contact', 'd'); return; }
+    if(places[t]){ print('→ jumping to ' + t + '/ …', 'g'); setTimeout(function(){ go(places[t]); }, 350); }
+    else print('cd: ' + target + ': no such directory. try: ls', 'r');
+  }
   function echo(cmd){ var d = document.createElement('div'); var p = document.createElement('span'); p.className = 'g'; p.textContent = 'visitor@rishab:~$ '; d.appendChild(p); d.appendChild(document.createTextNode(cmd)); out.appendChild(d); }
   var cmds = {
-    help: function(){ print('available commands:\n  whoami      who is Rishab\n  skills      the toolkit\n  projects    selected work\n  experience  career log\n  contact     how to reach me\n  uptime      years in production\n  ls          list files\n  clear       clear the screen', 'd'); },
+    help: function(){ print('available commands:\n  whoami      who is Rishab\n  skills      the toolkit\n  projects    selected work\n  experience  career log\n  contact     how to reach me\n  uptime      years in production\n  ls          list sections\n  cd <name>   jump to a section (cd work, cd skills, cd acconnex)\n  clear       clear the screen', 'd'); },
     whoami: function(){ print('Rishab Chauhan, Senior DevOps Engineer (Mohali, India).\nI build multi-region AWS platforms on EKS and Terraform,\nwith CI/CD, GitOps and security scanning built in.'); },
     skills: function(){ print('aws/            EC2 ECS EKS VPC CloudFront RDS Aurora Lambda IAM\ncontainers/     Docker Kubernetes EKS ECS\niac/            Terraform Terragrunt Ansible\nci-cd/          Jenkins GitLab-CI GitHub-Actions ArgoCD FluxCD\nobservability/  Prometheus Grafana Loki ELK CloudWatch\ndevsecops/      Semgrep SonarQube Trivy Grype Vault SBOM', 'c'); },
-    projects: function(){ print('NAME                   HIGHLIGHT\nacconnex               active-active multi-region DR (Air Canada)\nicelandair-platform    same IaC blueprint, 2nd airline\nproject-avenue         EKS + GitOps, 20-30K live users, 92 servers\nmonolith-to-eks        legacy apps -> microservices on EKS\nci-cd-acceleration     -40% deploy time, zero downtime\ndevsecops-pipeline     SAST, DAST, secrets, Trivy in every release\nobservability-stack    50% better incident detection\naws-cost-optimisation  -30% AWS spend\nsupply-chain-security  Grype, Vault, SBOM per release\n\n-> scroll to "Selected work" for the full case studies', 'g'); },
+    projects: function(){ print('NAME                   HIGHLIGHT\nacconnex               active-active multi-region DR (Air Canada)\nicelandair-platform    same IaC blueprint, 2nd airline\nproject-avenue         EKS + GitOps, 20-30K live users, 92 servers\nmonolith-to-eks        legacy apps -> microservices on EKS\nci-cd-acceleration     -40% deploy time, zero downtime\ndevsecops-pipeline     SAST, DAST, secrets, Trivy in every release\nobservability-stack    50% better incident detection\naws-cost-optimisation  -30% AWS spend\nsupply-chain-security  Grype, Vault, SBOM per release', 'g'); print(' '); link('→ open the case studies (or type: cd work)', 'work'); link('→ acconnex  ·  cd acconnex', 'cs-acconnex', 'd'); link('→ project-avenue  ·  cd avenue', 'cs-avenue', 'd'); },
     experience: function(){ print('* a7f3c21 (HEAD) Lead DevOps Engineer          2023–now\n* 5e19b08        Linux & Cloud Admin (DevOps)  2021–2023\n* 2c4d9e6        Linux Server Admin (DevOps)   2020–2021\n* 0b81f4a (init) Network Executive             2018–2019', 'a'); },
     contact: function(){ print('email: rishuchauhan98@gmail.com\nlocation: Mohali, Punjab, India (IST)\n→ or run: sudo hire rishab'); },
     uptime: function(){ var y = new Date().getFullYear() - 2018; print('up ' + y + ' years, load average: low, incidents: handled'); },
-    ls: function(){ print('about.md  case-studies/  toolkit/  career.log  hire-me.sh', 'b'); },
+    ls: function(){ print('about/  services/  work/  experience/  skills/  contact/  builds/  hire-me.sh', 'b'); print('tip: cd work  →  jumps to that section', 'd'); },
     clear: function(){ out.textContent = ''; },
     'cat about.md': function(){ cmds.whoami(); },
     './hire-me.sh': function(){ cmds['sudo hire rishab'](); },
@@ -738,6 +748,8 @@
     hist.push(cmd); hi = hist.length;
     var key = cmd.toLowerCase();
     if(cmds[key]) cmds[key]();
+    else if(key === 'cd' || key.indexOf('cd ') === 0) cd(cmd.slice(2).trim());
+    else if(key.indexOf('open ') === 0) cd(cmd.slice(5).trim());
     else if(key.indexOf('sudo') === 0) print('visitor is not in the sudoers file. try: sudo hire rishab', 'r');
     else print('bash: ' + cmd.split(' ')[0] + ': command not found. type "help"', 'r');
     body.scrollTop = body.scrollHeight;

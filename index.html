@@ -174,7 +174,21 @@
   .bhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
   .bhead .aico{margin:0;width:40px;height:40px;background:#070a0e;border:1px solid var(--line);border-radius:9px;padding:5px;flex:none}
   .bhead .bt{margin:0}
-  .json .avatar{width:150px;height:150px;margin:0 auto 16px}
+  .about{align-items:start}
+  .about .abl h2{margin-top:0}
+  .whoami{display:flex;gap:22px;align-items:flex-start;padding:20px 22px}
+  .whoami .avatar{width:118px;height:118px;flex:none;margin:0}
+  .whoami .jtxt{font-size:12.5px;line-height:1.8;min-width:0}
+  @media (max-width:1000px){
+    .about{grid-template-columns:1fr!important;gap:0}
+    .about .abl{display:contents}
+    .about .abl h2{order:1} .about .abl .lede{order:2} .about>.win{order:3;margin-bottom:22px} .about .abtext{order:4}
+    .whoami{flex-direction:row;align-items:center;justify-content:center;gap:28px}
+  }
+  @media (max-width:560px){
+    .whoami{flex-direction:column;align-items:center;gap:14px}
+    .whoami .jtxt{align-self:center}
+  }
   .avatar{position:relative;width:200px;height:200px}
   .avatar svg,.avatar img{position:absolute;inset:0;width:100%;height:100%}
   .avatar img{border-radius:50%;object-fit:cover;border:3px solid var(--green);box-shadow:0 0 0 6px rgba(61,220,132,.12)}
@@ -344,19 +358,21 @@
   <!-- ABOUT -->
   <section id="about" class="reveal">
     <div class="cmd"><span class="u">rishab@devops</span>:<span class="p">~</span>$ <b>cat about.md</b></div>
-    <h2>About</h2>
-    <p class="lede">Who I am, where I started, and the principles behind how I work.</p>
     <div class="about">
-      <div>
+      <div class="abl">
+        <h2>About</h2>
+        <p class="lede">Who I am, where I started, and the principles behind how I work.</p>
+        <div class="abtext">
         <p>I'm a <b>Senior DevOps Engineer</b> who started on network cables and Linux servers in 2018, and now designs <b>multi-region, disaster-proof cloud platforms</b> on AWS.</p>
         <p>My approach is simple: <b>if it's done twice, it gets automated</b>. Infrastructure lives in Terraform, deployments go through GitOps, and every pipeline I build has security scanning built in from day one, not bolted on later.</p>
         <p>I've taken legacy monoliths to <b>microservices on EKS</b>, built observability that catches problems before users notice, and run <b>zero-downtime releases</b> for applications serving tens of thousands of live users. I use generative AI to speed up troubleshooting and root-cause analysis, and I validate every output before it reaches production.</p>
+        </div>
       </div>
       <div class="win">
         <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">~/whoami</span></div>
-        <div class="win-body json">
+        <div class="win-body json whoami">
 <div class="avatar"><svg class="mono" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#3ddc84" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 8"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="24s" repeatCount="indefinite"/></circle><circle cx="100" cy="100" r="74" fill="#0a0e13" stroke="#1e2935"/><text x="100" y="114" fill="#3ddc84" font-family="JetBrains Mono, monospace" font-size="44" font-weight="800" text-anchor="middle">RC</text><circle cx="100" cy="12" r="5" fill="#2dd4bf"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="6s" repeatCount="indefinite"/></circle></svg><img src="photo.jpg" alt="Rishab Chauhan" onerror="this.remove()"></div>
-<span class="d">{</span><br>
+<div class="jtxt"><span class="d">{</span><br>
 &nbsp;&nbsp;<span class="b">"name"</span>: <span class="a">"Rishab Chauhan"</span>,<br>
 &nbsp;&nbsp;<span class="b">"role"</span>: <span class="a">"Senior DevOps Engineer"</span>,<br>
 &nbsp;&nbsp;<span class="b">"experience"</span>: <span class="v">"7+ years"</span>,<br>
@@ -369,7 +385,7 @@
 &nbsp;&nbsp;],<br>
 &nbsp;&nbsp;<span class="b">"location"</span>: <span class="a">"Mohali, India"</span>,<br>
 &nbsp;&nbsp;<span class="b">"available"</span>: <span class="g">true</span><br>
-<span class="d">}</span>
+<span class="d">}</span></div>
         </div>
       </div>
     </div>

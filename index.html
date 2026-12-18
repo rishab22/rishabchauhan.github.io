@@ -141,6 +141,59 @@
   .build .imp{color:var(--green);margin-top:4px}
   .build .tags{margin-top:auto;padding-top:12px}
 
+  /* visuals */
+  .hero-grid h1{font-size:clamp(34px,4.4vw,52px)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .hero-viz .win-body{padding:12px 14px}
+  svg.live{width:100%;height:auto;display:block}
+  .viz{background:#070a0e;border:1px solid var(--line);border-radius:8px;padding:12px}
+  .viz .cap{font-size:11.5px;color:var(--faint);margin-top:6px}
+  .marquee{margin-top:26px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .track{display:flex;width:max-content;animation:scroll 40s linear infinite}
+  .marquee:hover .track{animation-play-state:paused}
+  .track .dup{display:flex}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+  .logo{display:inline-flex;align-items:center;gap:9px;margin-right:30px;font-size:13px;color:var(--dim);white-space:nowrap}
+  .lg{width:30px;height:30px;border-radius:7px;background:#e8eef4;display:inline-flex;align-items:center;justify-content:center}
+  .lg img{width:20px;height:20px;object-fit:contain}
+  .photo-body{display:flex;flex-direction:column;align-items:center;text-align:left}
+  .avatar{position:relative;width:200px;height:200px}
+  .avatar svg,.avatar img{position:absolute;inset:0;width:100%;height:100%}
+  .avatar img{border-radius:50%;object-fit:cover;border:3px solid var(--green);box-shadow:0 0 0 6px rgba(61,220,132,.12)}
+  .photo-body .json{font-size:13px;line-height:1.9;align-self:stretch}
+  @media (prefers-reduced-motion:reduce){ .track{flex-wrap:wrap;width:auto} .track .dup{display:none} }
+
+  /* clarity + graphics */
+  .lede{color:var(--dim);font-size:14.5px;margin:-12px 0 24px;max-width:760px;font-family:var(--mono)}
+  .lede b{color:var(--text);font-weight:500}
+  .kicker{font-size:12.5px;color:var(--faint);margin-top:40px}
+  .vcap{font-size:11.5px;color:var(--dim);margin-top:8px;text-align:center}
+  .viz .cap{color:var(--dim)!important}
+  .aico{width:44px;height:44px;display:block;margin-bottom:10px}
+  .svc .aico{background:rgba(45,212,191,.06);border:1px solid rgba(45,212,191,.2);border-radius:10px;padding:6px;width:52px;height:52px}
+  .bhead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .bhead .aico{margin:0;width:40px;height:40px;background:#070a0e;border:1px solid var(--line);border-radius:9px;padding:5px;flex:none}
+  .bhead .bt{margin:0}
+  .json .avatar{width:150px;height:150px;margin:0 auto 16px}
+  .avatar{position:relative;width:200px;height:200px}
+  .avatar svg,.avatar img{position:absolute;inset:0;width:100%;height:100%}
+  .avatar img{border-radius:50%;object-fit:cover;border:3px solid var(--green);box-shadow:0 0 0 6px rgba(61,220,132,.12)}
+  .howto{margin-top:40px}
+  .subh{font-size:20px;color:#fff;margin-bottom:18px}
+  .subh:before{content:"## ";color:var(--faint)}
+  .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
+  .step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 14px;animation:lit 12s infinite;animation-delay:var(--d)}
+  .step:not(:last-child):after{content:"→";position:absolute;right:-12px;top:34px;color:var(--faint);font-size:14px;z-index:2}
+  .step .sn{font-size:11px;color:var(--faint)}
+  .step b{display:block;color:#fff;font-size:15px}
+  .step small{display:block;color:var(--dim);font-size:12px;line-height:1.5;margin-top:2px}
+  @keyframes lit{0%,16%{border-color:var(--green);background:#0f1d16;transform:translateY(-3px)}20%,100%{border-color:var(--line);background:var(--panel);transform:none}}
+  .tlwin{margin-bottom:16px}
+  .tl{width:100%;height:auto;display:block}
+  .tl-v{display:none;max-width:360px}
+  @media (max-width:900px){ .flow{grid-template-columns:repeat(3,1fr)} .step:nth-child(3):after{display:none} }
+  @media (max-width:600px){ .flow{grid-template-columns:1fr 1fr} .step:after{display:none} .tl-h{display:none} .tl-v{display:block} .lede{font-size:13.5px} }
+
   /* git log */
   .log{font-size:14px}
   .commit{padding:16px 0;border-bottom:1px dashed var(--line)}
@@ -199,7 +252,7 @@
   }
   @media (max-width:900px){
     .reveal{opacity:1!important;transform:none!important;transition:none!important}
-    .about,.case .win-body{grid-template-columns:1fr}
+    .about,.case .win-body,.hero-grid{grid-template-columns:1fr}
     .services{grid-template-columns:1fr 1fr}
     .builds{grid-template-columns:1fr}
     .metrics{grid-template-columns:1fr 1fr}
@@ -240,6 +293,7 @@
   <!-- HERO -->
   <div class="hero">
     <div class="boot" id="boot" aria-hidden="true"></div>
+    <div class="hero-grid"><div>
     <span class="status"><i></i>status: open to new opportunities</span>
     <h1><span class="prompt">&gt;</span> Rishab Chauhan</h1>
     <div class="typed"><span id="typed"></span><span class="cursor"></span></div>
@@ -249,19 +303,49 @@
       <a class="btn" href="#work">cat case-studies/</a>
       <a class="btn" href="#shell">open interactive shell</a>
     </div>
+    </div>
+    <div class="win hero-viz"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">watch kubectl get nodes</span></div><div class="win-body"><svg class="live" viewBox="0 0 460 340" role="img" aria-label="Animated diagram: user traffic flows through CloudFront into two active AWS regions running private EKS, with Aurora databases replicating between them." font-family="JetBrains Mono, monospace">
+<circle cx="18" cy="14" r="4" fill="#3ddc84"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle><text x="28" y="18" fill="#7d8fa3" font-size="11">live · multi-region</text>
+<g fill="#d6e1ec"><circle cx="214" cy="26" r="5"/><circle cx="230" cy="22" r="6"/><circle cx="246" cy="26" r="5"/></g><text x="230" y="48" fill="#7d8fa3" font-size="10" text-anchor="middle">users</text>
+<path d="M230 52 V70" stroke="#4a5a6b"/><path d="M200 104 C200 130 115 125 115 150" fill="none" stroke="#4a5a6b"/><path d="M260 104 C260 130 345 125 345 150" fill="none" stroke="#4a5a6b"/>
+<rect x="170" y="70" width="120" height="34" rx="7" fill="#0f141b" stroke="#2dd4bf"/><text x="230" y="92" fill="#2dd4bf" font-size="12.5" text-anchor="middle">CloudFront</text>
+<rect x="20" y="150" width="190" height="178" rx="10" fill="#0f141b" stroke="#f5b84a" stroke-opacity=".7" stroke-dasharray="5 4"/>
+<text x="34" y="172" fill="#f5b84a" font-size="12">region-a</text><text x="196" y="172" fill="#7d8fa3" font-size="10.5" text-anchor="end">private EKS</text>
+<rect x="40" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.00s" repeatCount="indefinite"/></rect><rect x="82" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.37s" repeatCount="indefinite"/></rect><rect x="124" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.74s" repeatCount="indefinite"/></rect><rect x="166" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.11s" repeatCount="indefinite"/></rect><rect x="40" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.48s" repeatCount="indefinite"/></rect><rect x="82" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.85s" repeatCount="indefinite"/></rect><rect x="124" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="2.22s" repeatCount="indefinite"/></rect><rect x="166" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.19s" repeatCount="indefinite"/></rect>
+<path d="M115 242 V258" stroke="#4a5a6b"/>
+<ellipse cx="115" cy="266" rx="36" ry="8" fill="#0a0e13" stroke="#c49bff"/><path d="M79 266 V296 A36 8 0 0 0 151 296 V266" fill="#0a0e13" stroke="#c49bff"/>
+<text x="115" y="290" fill="#c49bff" font-size="11" text-anchor="middle">Aurora</text>
+<circle cx="36" cy="316" r="3.5" fill="#3ddc84"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" begin="0s" repeatCount="indefinite"/></circle><text x="46" y="320" fill="#3ddc84" font-size="11">ACTIVE</text><rect x="250" y="150" width="190" height="178" rx="10" fill="#0f141b" stroke="#f5b84a" stroke-opacity=".7" stroke-dasharray="5 4"/>
+<text x="264" y="172" fill="#f5b84a" font-size="12">region-b</text><text x="426" y="172" fill="#7d8fa3" font-size="10.5" text-anchor="end">private EKS</text>
+<rect x="270" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.00s" repeatCount="indefinite"/></rect><rect x="312" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.37s" repeatCount="indefinite"/></rect><rect x="354" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.74s" repeatCount="indefinite"/></rect><rect x="396" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.11s" repeatCount="indefinite"/></rect><rect x="270" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.48s" repeatCount="indefinite"/></rect><rect x="312" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.85s" repeatCount="indefinite"/></rect><rect x="354" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="2.22s" repeatCount="indefinite"/></rect><rect x="396" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.19s" repeatCount="indefinite"/></rect>
+<path d="M345 242 V258" stroke="#4a5a6b"/>
+<ellipse cx="345" cy="266" rx="36" ry="8" fill="#0a0e13" stroke="#c49bff"/><path d="M309 266 V296 A36 8 0 0 0 381 296 V266" fill="#0a0e13" stroke="#c49bff"/>
+<text x="345" y="290" fill="#c49bff" font-size="11" text-anchor="middle">Aurora</text>
+<circle cx="266" cy="316" r="3.5" fill="#3ddc84"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></circle><text x="276" y="320" fill="#3ddc84" font-size="11">ACTIVE</text>
+<path d="M151 281 H309" stroke="#3ddc84" stroke-opacity=".5" stroke-dasharray="3 4"><animate attributeName="stroke-dashoffset" values="0;-14" dur=".8s" repeatCount="indefinite"/></path>
+<text x="230" y="276" fill="#7d8fa3" font-size="9.5" text-anchor="middle">sync</text>
+<circle r="3.5" fill="#2dd4bf"><animateMotion path="M230 52 V70" dur="0.9s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="0.9s" begin="0s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#2dd4bf"><animateMotion path="M230 52 V70" dur="0.9s" begin="0.45s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="0.9s" begin="0.45s" repeatCount="indefinite"/></circle>
+<circle r="3.5" fill="#2dd4bf"><animateMotion path="M200 104 C200 130 115 125 115 150" dur="1.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.4s" begin="0s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#2dd4bf"><animateMotion path="M200 104 C200 130 115 125 115 150" dur="1.4s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.4s" begin="0.7s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#2dd4bf"><animateMotion path="M260 104 C260 130 345 125 345 150" dur="1.4s" begin="0.35s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.4s" begin="0.35s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#2dd4bf"><animateMotion path="M260 104 C260 130 345 125 345 150" dur="1.4s" begin="1.05s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.4s" begin="1.05s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="#3ddc84"><animateMotion path="M151 284 H309" dur="1.8s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.8s" begin="0s" repeatCount="indefinite"/></circle><circle r="3" fill="#3ddc84"><animateMotion path="M309 284 H151" dur="1.8s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.8s" begin="0.9s" repeatCount="indefinite"/></circle>
+</svg><p class="vcap">↑ What I build: user traffic → CloudFront → two live AWS regions, with databases kept in sync.</p></div></div>
+    </div>
 
-    <div class="metrics">
+    <p class="kicker"># impact, in numbers</p>
+    <div class="metrics" style="margin-top:10px">
       <div class="metric"><div class="k">$ uptime --career</div><div class="val" data-count="7" data-suffix="+">0</div><div class="lbl">years in production ops</div><div class="bar"><span data-w="70"></span></div></div>
       <div class="metric"><div class="k">$ time deploy</div><div class="val" data-count="40" data-prefix="-" data-suffix="%">0</div><div class="lbl">release deployment time</div><div class="bar"><span data-w="40"></span></div></div>
       <div class="metric"><div class="k">$ mttd --compare</div><div class="val" data-count="50" data-suffix="%">0</div><div class="lbl">faster incident detection</div><div class="bar"><span data-w="50"></span></div></div>
       <div class="metric"><div class="k">$ aws ce get-cost</div><div class="val" data-count="30" data-prefix="-" data-suffix="%">0</div><div class="lbl">AWS spend, automated</div><div class="bar"><span data-w="30"></span></div></div>
     </div>
+
+    <div class="marquee" aria-label="Tools I work with"><div class="track"><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>AWS</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Kubernetes</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Terraform</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Docker</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Jenkins</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>GitLab CI</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>GitHub Actions</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/argocd/argocd-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Argo CD</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prometheus/prometheus-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Prometheus</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Grafana</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/elasticsearch/elasticsearch-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>ELK</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ansible/ansible-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Ansible</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vault/vault-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Vault</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sonarqube/sonarqube-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>SonarQube</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Linux</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Bash</span><span aria-hidden="true" class="dup"><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>AWS</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/kubernetes/kubernetes-plain.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Kubernetes</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/terraform/terraform-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Terraform</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Docker</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/jenkins/jenkins-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Jenkins</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/gitlab/gitlab-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>GitLab CI</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/githubactions/githubactions-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>GitHub Actions</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/argocd/argocd-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Argo CD</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prometheus/prometheus-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Prometheus</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/grafana/grafana-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Grafana</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/elasticsearch/elasticsearch-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>ELK</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/ansible/ansible-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Ansible</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vault/vault-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Vault</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/sonarqube/sonarqube-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>SonarQube</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Linux</span><span class="logo"><span class="lg"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bash/bash-original.svg" alt="" loading="lazy" onerror="this.parentNode.remove()"></span>Bash</span></span></div></div>
   </div>
 
   <!-- ABOUT -->
   <section id="about" class="reveal">
     <div class="cmd"><span class="u">rishab@devops</span>:<span class="p">~</span>$ <b>cat about.md</b></div>
     <h2>About</h2>
+    <p class="lede">Who I am, where I started, and the principles behind how I work.</p>
     <div class="about">
       <div>
         <p>I'm a <b>Senior DevOps Engineer</b> who started on network cables and Linux servers in 2018, and now designs <b>multi-region, disaster-proof cloud platforms</b> on AWS.</p>
@@ -269,8 +353,9 @@
         <p>I've taken legacy monoliths to <b>microservices on EKS</b>, built observability that catches problems before users notice, and run <b>zero-downtime releases</b> for applications serving tens of thousands of live users. I use generative AI to speed up troubleshooting and root-cause analysis, and I validate every output before it reaches production.</p>
       </div>
       <div class="win">
-        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">rishab.json</span></div>
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">~/whoami</span></div>
         <div class="win-body json">
+<div class="avatar"><svg class="mono" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="88" fill="none" stroke="#3ddc84" stroke-opacity=".5" stroke-width="2" stroke-dasharray="6 8"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="24s" repeatCount="indefinite"/></circle><circle cx="100" cy="100" r="74" fill="#0a0e13" stroke="#1e2935"/><text x="100" y="114" fill="#3ddc84" font-family="JetBrains Mono, monospace" font-size="44" font-weight="800" text-anchor="middle">RC</text><circle cx="100" cy="12" r="5" fill="#2dd4bf"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="6s" repeatCount="indefinite"/></circle></svg><img src="photo.jpg" alt="Rishab Chauhan" onerror="this.remove()"></div>
 <span class="d">{</span><br>
 &nbsp;&nbsp;<span class="b">"name"</span>: <span class="a">"Rishab Chauhan"</span>,<br>
 &nbsp;&nbsp;<span class="b">"role"</span>: <span class="a">"Senior DevOps Engineer"</span>,<br>
@@ -288,19 +373,25 @@
         </div>
       </div>
     </div>
+    <div class="howto">
+      <h3 class="subh">How I work</h3>
+      <p class="lede">Every change I ship goes through the same automated loop. The highlight shows the flow; after Observe, it starts again.</p>
+      <div class="flow"><div class="step" style="--d:0s"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="8" width="30" height="34" rx="3" fill="none" stroke="#2dd4bf" stroke-width="2"/><rect x="14" y="15" width="4" height="4" fill="#3ddc84"><animate attributeName="opacity" values=".2;1;1;.2" keyTimes="0;0.15;.9;1" dur="3s" repeatCount="indefinite"/></rect><line x1="21" x2="34" y1="17" y2="17" stroke="#7d8fa3" stroke-width="2"/><rect x="14" y="23" width="4" height="4" fill="#3ddc84"><animate attributeName="opacity" values=".2;1;1;.2" keyTimes="0;0.35;.9;1" dur="3s" repeatCount="indefinite"/></rect><line x1="21" x2="34" y1="25" y2="25" stroke="#7d8fa3" stroke-width="2"/><rect x="14" y="31" width="4" height="4" fill="#3ddc84"><animate attributeName="opacity" values=".2;1;1;.2" keyTimes="0;0.55;.9;1" dur="3s" repeatCount="indefinite"/></rect><line x1="21" x2="34" y1="33" y2="33" stroke="#7d8fa3" stroke-width="2"/></svg><div class="sn">01</div><b>Plan</b><small>Requirements and architecture</small></div><div class="step" style="--d:2s"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M17 14l-9 10 9 10M31 14l9 10-9 10" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/><rect x="22" y="30" width="5" height="3" fill="#3ddc84"><animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/></rect></svg><div class="sn">02</div><b>Code</b><small>Infrastructure as Terraform</small></div><div class="step" style="--d:4s"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><g><animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="3s" repeatCount="indefinite"/><path d="M36 24a12 12 0 0 1-21 8" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/><path d="M12 24a12 12 0 0 1 21-8" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linecap="round"/><path d="M33 11v5h-5" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linecap="round"/><path d="M15 37v-5h5" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/></g></svg><div class="sn">03</div><b>Build</b><small>CI pipeline on every commit</small></div><div class="step" style="--d:6s"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z" fill="none" stroke="#2dd4bf" stroke-width="2"/><path d="M17 24l5 5 9-10" fill="none" stroke="#3ddc84" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="22" stroke-dashoffset="22"><animate attributeName="stroke-dashoffset" values="22;0;0;22" keyTimes="0;.35;.85;1" dur="2.6s" repeatCount="indefinite"/></path><line x1="12" x2="36" y1="12" y2="12" stroke="#ff6b6b" stroke-opacity=".7"><animate attributeName="y1" values="10;38;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y2" values="10;38;10" dur="2.6s" repeatCount="indefinite"/></line></svg><div class="sn">04</div><b>Secure</b><small>SAST, DAST and image scans</small></div><div class="step" style="--d:8s"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><g><animateTransform attributeName="transform" type="translate" values="0 2;0 -2;0 2" dur="1.4s" repeatCount="indefinite"/><path d="M24 6c6 5 8 12 7 20H17c-1-8 1-15 7-20z" fill="none" stroke="#2dd4bf" stroke-width="2"/><circle cx="24" cy="17" r="3" fill="#2dd4bf"/><path d="M17 26l-5 6h7M31 26l5 6h-7" fill="none" stroke="#2dd4bf" stroke-width="2"/></g><path d="M21 34l3 8 3-8" fill="#f5b84a"><animate attributeName="opacity" values="1;.3;1" dur=".4s" repeatCount="indefinite"/></path></svg><div class="sn">05</div><b>Deploy</b><small>GitOps with zero downtime</small></div><div class="step" style="--d:10s"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40H40M8 40V8" stroke="#4a5a6b" stroke-width="2"/><polyline points="10,34 17,26 23,30 30,16 38,20" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"><animate attributeName="stroke-dashoffset" values="50;0;0" keyTimes="0;.6;1" dur="2.4s" repeatCount="indefinite"/></polyline><circle cx="30" cy="16" r="2.6" fill="#ff6b6b"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.5;.7;1" dur="2.4s" repeatCount="indefinite"/></circle></svg><div class="sn">06</div><b>Observe</b><small>Metrics, logs and alerts</small></div></div>
+    </div>
   </section>
 
   <!-- SERVICES -->
   <section id="services" class="reveal">
     <div class="cmd"><span class="u">rishab@devops</span>:<span class="p">~</span>$ <b>ls ./what-i-can-build-for-you</b></div>
     <h2>What I can build for you</h2>
+    <p class="lede">The problems I solve. If your team needs any of these, I can help.</p>
     <div class="services">
-      <div class="svc"><div class="ic">01_aws-platform/</div><h3>AWS infrastructure</h3><p>Production-ready VPCs, EKS/ECS, RDS and Aurora, load balancing and CloudFront, all written as reusable Terraform.</p></div>
-      <div class="svc"><div class="ic">02_kubernetes/</div><h3>Kubernetes on EKS</h3><p>Private, multi-region clusters, and migrations from monoliths to containerised microservices.</p></div>
-      <div class="svc"><div class="ic">03_ci-cd/</div><h3>CI/CD and GitOps</h3><p>Jenkins, GitLab CI or GitHub Actions with Argo CD, so you ship faster with zero-downtime releases.</p></div>
-      <div class="svc"><div class="ic">04_devsecops/</div><h3>Security in the pipeline</h3><p>SAST, DAST, secret scanning, Trivy/Grype image scanning, SBOMs and Vault, built into every release.</p></div>
-      <div class="svc"><div class="ic">05_observability/</div><h3>Monitoring and alerting</h3><p>Prometheus, Grafana, Loki, ELK and CloudWatch, so you hear about problems before your users do.</p></div>
-      <div class="svc"><div class="ic">06_finops/</div><h3>Cloud cost reduction</h3><p>Right-sizing and automation that has cut AWS bills by 30% without touching reliability.</p></div>
+      <div class="svc"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 34h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z" fill="none" stroke="#2dd4bf" stroke-width="2"/><circle cx="19" cy="30" r="1.8" fill="#3ddc84"><animate attributeName="cy" values="31;22;31" dur="1.8s" begin="0.0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.0s" repeatCount="indefinite"/></circle><circle cx="24" cy="30" r="1.8" fill="#3ddc84"><animate attributeName="cy" values="31;22;31" dur="1.8s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="29" cy="30" r="1.8" fill="#3ddc84"><animate attributeName="cy" values="31;22;31" dur="1.8s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="0.6s" repeatCount="indefinite"/></circle></svg><div class="ic">01_aws-platform/</div><h3>AWS infrastructure</h3><p>Production-ready VPCs, EKS/ECS, RDS and Aurora, load balancing and CloudFront, all written as reusable Terraform.</p></div>
+      <div class="svc"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><g><animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="9s" repeatCount="indefinite"/><circle cx="24" cy="24" r="15" fill="none" stroke="#2dd4bf" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#2dd4bf"/><path d="M29.0 24.0 L39.0 24.0" stroke="#2dd4bf" stroke-width="2"/><path d="M27.1 27.9 L33.4 35.7" stroke="#2dd4bf" stroke-width="2"/><path d="M22.9 28.9 L20.7 38.6" stroke="#2dd4bf" stroke-width="2"/><path d="M19.5 26.2 L10.5 30.5" stroke="#2dd4bf" stroke-width="2"/><path d="M19.5 21.8 L10.5 17.5" stroke="#2dd4bf" stroke-width="2"/><path d="M22.9 19.1 L20.7 9.4" stroke="#2dd4bf" stroke-width="2"/><path d="M27.1 20.1 L33.4 12.3" stroke="#2dd4bf" stroke-width="2"/></g></svg><div class="ic">02_kubernetes/</div><h3>Kubernetes on EKS</h3><p>Private, multi-region clusters, and migrations from monoliths to containerised microservices.</p></div>
+      <div class="svc"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><g><animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="3s" repeatCount="indefinite"/><path d="M36 24a12 12 0 0 1-21 8" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/><path d="M12 24a12 12 0 0 1 21-8" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linecap="round"/><path d="M33 11v5h-5" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linecap="round"/><path d="M15 37v-5h5" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/></g></svg><div class="ic">03_ci-cd/</div><h3>CI/CD and GitOps</h3><p>Jenkins, GitLab CI or GitHub Actions with Argo CD, so you ship faster with zero-downtime releases.</p></div>
+      <div class="svc"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z" fill="none" stroke="#2dd4bf" stroke-width="2"/><path d="M17 24l5 5 9-10" fill="none" stroke="#3ddc84" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="22" stroke-dashoffset="22"><animate attributeName="stroke-dashoffset" values="22;0;0;22" keyTimes="0;.35;.85;1" dur="2.6s" repeatCount="indefinite"/></path><line x1="12" x2="36" y1="12" y2="12" stroke="#ff6b6b" stroke-opacity=".7"><animate attributeName="y1" values="10;38;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y2" values="10;38;10" dur="2.6s" repeatCount="indefinite"/></line></svg><div class="ic">04_devsecops/</div><h3>Security in the pipeline</h3><p>SAST, DAST, secret scanning, Trivy/Grype image scanning, SBOMs and Vault, built into every release.</p></div>
+      <div class="svc"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40H40M8 40V8" stroke="#4a5a6b" stroke-width="2"/><polyline points="10,34 17,26 23,30 30,16 38,20" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"><animate attributeName="stroke-dashoffset" values="50;0;0" keyTimes="0;.6;1" dur="2.4s" repeatCount="indefinite"/></polyline><circle cx="30" cy="16" r="2.6" fill="#ff6b6b"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.5;.7;1" dur="2.4s" repeatCount="indefinite"/></circle></svg><div class="ic">05_observability/</div><h3>Monitoring and alerting</h3><p>Prometheus, Grafana, Loki, ELK and CloudWatch, so you hear about problems before your users do.</p></div>
+      <div class="svc"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="7" height="26" rx="1.5" fill="#2dd4bf" fill-opacity=".7"><animate attributeName="height" values="26;20;26" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="14;20;14" dur="3s" repeatCount="indefinite"/></rect><rect x="20" y="18" width="7" height="22" rx="1.5" fill="#2dd4bf" fill-opacity=".7"><animate attributeName="height" values="22;14;22" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="18;26;18" dur="3s" repeatCount="indefinite"/></rect><rect x="30" y="22" width="7" height="18" rx="1.5" fill="#2dd4bf" fill-opacity=".7"><animate attributeName="height" values="18;8;18" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="22;32;22" dur="3s" repeatCount="indefinite"/></rect><path d="M10 9l13 7 13 6" fill="none" stroke="#3ddc84" stroke-width="2"/><path d="M32 19l4 3-5 1" fill="none" stroke="#3ddc84" stroke-width="2"/></svg><div class="ic">06_finops/</div><h3>Cloud cost reduction</h3><p>Right-sizing and automation that has cut AWS bills by 30% without touching reliability.</p></div>
     </div>
   </section>
 
@@ -308,6 +399,7 @@
   <section id="work" class="reveal">
     <div class="cmd"><span class="u">rishab@devops</span>:<span class="p">~</span>$ <b>kubectl get projects -o wide</b></div>
     <h2>Selected work</h2>
+    <p class="lede">Real production platforms I designed and built. Each one shows the <b>problem</b>, <b>what I built</b> and the <b>result</b>. The animated diagrams show how each system actually works.</p>
 
     <div class="win" style="margin-bottom:22px">
       <div class="win-body" style="overflow-x:auto">
@@ -338,25 +430,30 @@
             <ul><li>Designed the multi-region architecture and failure model</li><li>Wrote the Terraform and Terragrunt code for every layer</li><li>Set up private EKS networking, CloudFront and Aurora Global</li><li>Built the monitoring and logging stack</li></ul></div>
         </div>
         <div>
-<div class="ascii" aria-label="Architecture diagram: CloudFront routes users to private EKS clusters in two AWS regions, both active, backed by Aurora Global Database replicating between regions.">              <span class="w">[ users ]</span>
-                  │
-          <span class="c">┌───────┴───────┐</span>
-          <span class="c">│  CloudFront   │</span>
-          <span class="c">└───┬───────┬───┘</span>
-              │       │
-   <span class="a">┌──────────┴─┐   ┌─┴──────────┐</span>
-   <span class="a">│ region A   │   │ region B   │</span>
-   <span class="a">│ ┌────────┐ │   │ ┌────────┐ │</span>
-   <span class="a">│ │private │ │   │ │private │ │</span>
-   <span class="a">│ │  EKS   │ │   │ │  EKS   │ │</span>
-   <span class="a">│ └───┬────┘ │   │ └───┬────┘ │</span>
-   <span class="a">│   Redis    │   │   Redis    │</span>
-   <span class="a">│ ┌───┴────┐ │   │ ┌───┴────┐ │</span>
-   <span class="a">│ │ Aurora │<span class="g">◄┼───┼►</span>│ Aurora │ │</span>
-   <span class="a">│ └────────┘ │   │ └────────┘ │</span>
-   <span class="a">└────────────┘   └────────────┘</span>
-     <span class="g">ACTIVE</span>  <span class="f">Aurora Global</span>  <span class="g">ACTIVE</span>
-   <span class="f"># provisioned with terraform + terragrunt</span></div>
+<div class="viz"><svg class="live sm" viewBox="0 0 460 340" role="img" aria-label="Animated diagram: user traffic flows through CloudFront into two active AWS regions running private EKS, with Aurora databases replicating between them." font-family="JetBrains Mono, monospace">
+<circle cx="18" cy="14" r="4" fill="#3ddc84"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle><text x="28" y="18" fill="#7d8fa3" font-size="11">acconnex · prod</text>
+<g fill="#d6e1ec"><circle cx="214" cy="26" r="5"/><circle cx="230" cy="22" r="6"/><circle cx="246" cy="26" r="5"/></g><text x="230" y="48" fill="#7d8fa3" font-size="10" text-anchor="middle">users</text>
+<path d="M230 52 V70" stroke="#4a5a6b"/><path d="M200 104 C200 130 115 125 115 150" fill="none" stroke="#4a5a6b"/><path d="M260 104 C260 130 345 125 345 150" fill="none" stroke="#4a5a6b"/>
+<rect x="170" y="70" width="120" height="34" rx="7" fill="#0f141b" stroke="#2dd4bf"/><text x="230" y="92" fill="#2dd4bf" font-size="12.5" text-anchor="middle">CloudFront</text>
+<rect x="20" y="150" width="190" height="178" rx="10" fill="#0f141b" stroke="#f5b84a" stroke-opacity=".7" stroke-dasharray="5 4"/>
+<text x="34" y="172" fill="#f5b84a" font-size="12">region-a</text><text x="196" y="172" fill="#7d8fa3" font-size="10.5" text-anchor="end">private EKS</text>
+<rect x="40" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.00s" repeatCount="indefinite"/></rect><rect x="82" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.37s" repeatCount="indefinite"/></rect><rect x="124" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.74s" repeatCount="indefinite"/></rect><rect x="166" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.11s" repeatCount="indefinite"/></rect><rect x="40" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.48s" repeatCount="indefinite"/></rect><rect x="82" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.85s" repeatCount="indefinite"/></rect><rect x="124" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="2.22s" repeatCount="indefinite"/></rect><rect x="166" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.19s" repeatCount="indefinite"/></rect>
+<path d="M115 242 V258" stroke="#4a5a6b"/>
+<ellipse cx="115" cy="266" rx="36" ry="8" fill="#0a0e13" stroke="#c49bff"/><path d="M79 266 V296 A36 8 0 0 0 151 296 V266" fill="#0a0e13" stroke="#c49bff"/>
+<text x="115" y="290" fill="#c49bff" font-size="11" text-anchor="middle">Aurora</text>
+<circle cx="36" cy="316" r="3.5" fill="#3ddc84"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" begin="0s" repeatCount="indefinite"/></circle><text x="46" y="320" fill="#3ddc84" font-size="11">ACTIVE</text><rect x="250" y="150" width="190" height="178" rx="10" fill="#0f141b" stroke="#f5b84a" stroke-opacity=".7" stroke-dasharray="5 4"/>
+<text x="264" y="172" fill="#f5b84a" font-size="12">region-b</text><text x="426" y="172" fill="#7d8fa3" font-size="10.5" text-anchor="end">private EKS</text>
+<rect x="270" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.00s" repeatCount="indefinite"/></rect><rect x="312" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.37s" repeatCount="indefinite"/></rect><rect x="354" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.74s" repeatCount="indefinite"/></rect><rect x="396" y="186" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.11s" repeatCount="indefinite"/></rect><rect x="270" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.48s" repeatCount="indefinite"/></rect><rect x="312" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="1.85s" repeatCount="indefinite"/></rect><rect x="354" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="2.22s" repeatCount="indefinite"/></rect><rect x="396" y="218" width="30" height="22" rx="4" fill="#3ddc84" fill-opacity=".18" stroke="#3ddc84" stroke-opacity=".6"><animate attributeName="fill-opacity" values=".18;.55;.18" dur="2.4s" begin="0.19s" repeatCount="indefinite"/></rect>
+<path d="M345 242 V258" stroke="#4a5a6b"/>
+<ellipse cx="345" cy="266" rx="36" ry="8" fill="#0a0e13" stroke="#c49bff"/><path d="M309 266 V296 A36 8 0 0 0 381 296 V266" fill="#0a0e13" stroke="#c49bff"/>
+<text x="345" y="290" fill="#c49bff" font-size="11" text-anchor="middle">Aurora</text>
+<circle cx="266" cy="316" r="3.5" fill="#3ddc84"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" begin="0.8s" repeatCount="indefinite"/></circle><text x="276" y="320" fill="#3ddc84" font-size="11">ACTIVE</text>
+<path d="M151 281 H309" stroke="#3ddc84" stroke-opacity=".5" stroke-dasharray="3 4"><animate attributeName="stroke-dashoffset" values="0;-14" dur=".8s" repeatCount="indefinite"/></path>
+<text x="230" y="276" fill="#7d8fa3" font-size="9.5" text-anchor="middle">sync</text>
+<circle r="3.5" fill="#2dd4bf"><animateMotion path="M230 52 V70" dur="0.9s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="0.9s" begin="0s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#2dd4bf"><animateMotion path="M230 52 V70" dur="0.9s" begin="0.45s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="0.9s" begin="0.45s" repeatCount="indefinite"/></circle>
+<circle r="3.5" fill="#2dd4bf"><animateMotion path="M200 104 C200 130 115 125 115 150" dur="1.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.4s" begin="0s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#2dd4bf"><animateMotion path="M200 104 C200 130 115 125 115 150" dur="1.4s" begin="0.7s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.4s" begin="0.7s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#2dd4bf"><animateMotion path="M260 104 C260 130 345 125 345 150" dur="1.4s" begin="0.35s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.4s" begin="0.35s" repeatCount="indefinite"/></circle><circle r="3.5" fill="#2dd4bf"><animateMotion path="M260 104 C260 130 345 125 345 150" dur="1.4s" begin="1.05s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.4s" begin="1.05s" repeatCount="indefinite"/></circle>
+<circle r="3" fill="#3ddc84"><animateMotion path="M151 284 H309" dur="1.8s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.8s" begin="0s" repeatCount="indefinite"/></circle><circle r="3" fill="#3ddc84"><animateMotion path="M309 284 H151" dur="1.8s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.8s" begin="0.9s" repeatCount="indefinite"/></circle>
+</svg><div class="cap">↑ Requests reach both regions at once. If one region fails, the other keeps serving users.</div></div>
           <table class="stack">
             <tr><td>edge</td><td>CloudFront</td></tr>
             <tr><td>compute</td><td>Private Amazon EKS (multi-region)</td></tr>
@@ -425,23 +522,17 @@
             <ul><li>Provisioned all AWS infrastructure as code</li><li>Built the CI/CD and GitOps release flow, STG to UAT to PROD</li><li>Wrote event-driven Lambda stream processing</li><li>Owned monitoring and health across 92 servers</li></ul></div>
         </div>
         <div>
-<div class="ascii" aria-label="Pipeline diagram: git push triggers GitLab CI to build, scan and push an image; Argo CD syncs it to STG, UAT and PROD on EKS.">  <span class="w">git push</span>
-     │
-     ▼
- <span class="c">┌──────────────── GitLab CI ──────────────────┐</span>
- <span class="c">│</span> build ─► test ─► <span class="r">SAST/DAST</span> ─► <span class="r">trivy</span> ─► push <span class="c">│</span>
- <span class="c">└────────────────────┬────────────────────────┘</span>
-                      │ image tag
-                      ▼
-               <span class="v">┌─────────────┐</span>
-               <span class="v">│   Argo CD   │</span>  <span class="f">gitops sync</span>
-               <span class="v">└──┬───┬───┬──┘</span>
-                  │   │   │
-                <span class="a">STG</span> ─► <span class="a">UAT</span> ─► <span class="g">PROD</span>
-                  <span class="f">(EKS)       20-30K users</span>
-
- <span class="f">$ watch</span> <span class="d">cloudwatch · elk · prometheus</span>
- <span class="g">✔ 92 servers healthy</span></div>
+<div class="viz"><svg class="live sm" viewBox="0 0 460 300" role="img" aria-label="Animated pipeline: code is built, tested, security-scanned and pushed in GitLab CI, then Argo CD syncs it to STG, UAT and PROD on EKS." font-family="JetBrains Mono, monospace">
+<text x="20" y="28" fill="#7d8fa3" font-size="11">gitlab-ci ·</text><text x="108" y="28" fill="#2dd4bf" font-size="11"><tspan>running</tspan><animate attributeName="opacity" values="1;.3;1" dur="1.2s" repeatCount="indefinite"/></text>
+<rect x="20" y="42" width="88" height="34" rx="7" fill="#0f141b" stroke="#2dd4bf" stroke-opacity=".5"><animate attributeName="stroke-opacity" values=".5;.5;1;.5;.5" keyTimes="0;0.00;0.10;0.20;1" dur="3s" repeatCount="indefinite"/><animate attributeName="fill" values="#0f141b;#0f141b;#13261d;#0f141b;#0f141b" keyTimes="0;0.00;0.10;0.20;1" dur="3s" repeatCount="indefinite"/></rect><text x="64" y="64" fill="#2dd4bf" font-size="12" text-anchor="middle">build</text><path d="M108 59 H128" stroke="#4a5a6b"/><rect x="128" y="42" width="88" height="34" rx="7" fill="#0f141b" stroke="#2dd4bf" stroke-opacity=".5"><animate attributeName="stroke-opacity" values=".5;.5;1;.5;.5" keyTimes="0;0.20;0.30;0.40;1" dur="3s" repeatCount="indefinite"/><animate attributeName="fill" values="#0f141b;#0f141b;#13261d;#0f141b;#0f141b" keyTimes="0;0.20;0.30;0.40;1" dur="3s" repeatCount="indefinite"/></rect><text x="172" y="64" fill="#2dd4bf" font-size="12" text-anchor="middle">test</text><path d="M216 59 H236" stroke="#4a5a6b"/><rect x="236" y="42" width="88" height="34" rx="7" fill="#0f141b" stroke="#ff6b6b" stroke-opacity=".5"><animate attributeName="stroke-opacity" values=".5;.5;1;.5;.5" keyTimes="0;0.40;0.50;0.60;1" dur="3s" repeatCount="indefinite"/><animate attributeName="fill" values="#0f141b;#0f141b;#13261d;#0f141b;#0f141b" keyTimes="0;0.40;0.50;0.60;1" dur="3s" repeatCount="indefinite"/></rect><text x="280" y="64" fill="#ff6b6b" font-size="12" text-anchor="middle">scan</text><path d="M324 59 H344" stroke="#4a5a6b"/><rect x="344" y="42" width="88" height="34" rx="7" fill="#0f141b" stroke="#2dd4bf" stroke-opacity=".5"><animate attributeName="stroke-opacity" values=".5;.5;1;.5;.5" keyTimes="0;0.60;0.70;0.80;1" dur="3s" repeatCount="indefinite"/><animate attributeName="fill" values="#0f141b;#0f141b;#13261d;#0f141b;#0f141b" keyTimes="0;0.60;0.70;0.80;1" dur="3s" repeatCount="indefinite"/></rect><text x="388" y="64" fill="#2dd4bf" font-size="12" text-anchor="middle">push</text>
+<circle r="3" fill="#ffffff"><animateMotion path="M64 59 H392" dur="3s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3s" begin="0s" repeatCount="indefinite"/></circle>
+<path d="M392 76 C392 108 230 100 230 122" fill="none" stroke="#4a5a6b"/><circle r="3.2" fill="#2dd4bf"><animateMotion path="M392 76 C392 108 230 100 230 122" dur="1s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1s" begin="1.2s" repeatCount="indefinite"/></circle>
+<rect x="170" y="122" width="120" height="34" rx="7" fill="#0f141b" stroke="#c49bff"/><text x="230" y="144" fill="#c49bff" font-size="12.5" text-anchor="middle">Argo CD</text>
+<path d="M230 156 C230 176 90 176 90 196" fill="none" stroke="#4a5a6b"/><circle r="3.2" fill="#c49bff"><animateMotion path="M230 156 C230 176 90 176 90 196" dur="1.2s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.2s" begin="1.4s" repeatCount="indefinite"/></circle><path d="M230 156 C230 176 230 176 230 196" fill="none" stroke="#4a5a6b"/><circle r="3.2" fill="#c49bff"><animateMotion path="M230 156 C230 176 230 176 230 196" dur="1.2s" begin="1.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.2s" begin="1.9s" repeatCount="indefinite"/></circle><path d="M230 156 C230 176 370 176 370 196" fill="none" stroke="#4a5a6b"/><circle r="3.2" fill="#c49bff"><animateMotion path="M230 156 C230 176 370 176 370 196" dur="1.2s" begin="2.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="1.2s" begin="2.4s" repeatCount="indefinite"/></circle><rect x="30" y="196" width="120" height="40" rx="8" fill="#0f141b" stroke="#f5b84a" stroke-opacity=".8"/><text x="90" y="221" fill="#f5b84a" font-size="12.5" text-anchor="middle">STG</text><rect x="170" y="196" width="120" height="40" rx="8" fill="#0f141b" stroke="#f5b84a" stroke-opacity=".8"/><text x="230" y="221" fill="#f5b84a" font-size="12.5" text-anchor="middle">UAT</text><rect x="310" y="196" width="120" height="40" rx="8" fill="#0f141b" stroke="#3ddc84" stroke-opacity=".8"/><text x="370" y="221" fill="#3ddc84" font-size="12.5" text-anchor="middle">PROD</text>
+<text x="370" y="252" fill="#7d8fa3" font-size="10" text-anchor="middle">20–30K users</text>
+<polyline points="20,280 150,280 162,264 174,294 186,272 198,280 300,280 312,266 324,292 336,280 440,280" fill="none" stroke="#3ddc84" stroke-width="1.6" stroke-dasharray="420" stroke-dashoffset="420"><animate attributeName="stroke-dashoffset" values="420;0;0" keyTimes="0;.7;1" dur="2.6s" repeatCount="indefinite"/></polyline>
+<text x="20" y="270" fill="#3ddc84" font-size="10.5">✔ 92 servers healthy</text>
+</svg><div class="cap">↑ Every change is built, tested and security-scanned, then promoted STG → UAT → PROD automatically.</div></div>
           <table class="stack">
             <tr><td>app</td><td>Java microservices, Nuxt.js</td></tr>
             <tr><td>compute</td><td>Amazon EKS, AWS Lambda</td></tr>
@@ -454,10 +545,12 @@
     </div>
 
     <!-- MORE BUILDS -->
-    <div class="cmd" id="builds" style="margin-top:44px"><span class="u">rishab@devops</span>:<span class="p">~/builds</span>$ <b>ls -1</b></div>
+    <div class="cmd" id="builds" style="margin-top:52px"><span class="u">rishab@devops</span>:<span class="p">~/builds</span>$ <b>ls -1</b></div>
+    <h2 style="font-size:22px">More wins</h2>
+    <p class="lede">Focused improvements I delivered, each with the problem, what I built and a measurable result.</p>
     <div class="builds">
       <div class="build">
-        <div class="bt">monolith-to-eks/</div>
+        <div class="bhead"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><g><animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="9s" repeatCount="indefinite"/><circle cx="24" cy="24" r="15" fill="none" stroke="#2dd4bf" stroke-width="2"/><circle cx="24" cy="24" r="4" fill="#2dd4bf"/><path d="M29.0 24.0 L39.0 24.0" stroke="#2dd4bf" stroke-width="2"/><path d="M27.1 27.9 L33.4 35.7" stroke="#2dd4bf" stroke-width="2"/><path d="M22.9 28.9 L20.7 38.6" stroke="#2dd4bf" stroke-width="2"/><path d="M19.5 26.2 L10.5 30.5" stroke="#2dd4bf" stroke-width="2"/><path d="M19.5 21.8 L10.5 17.5" stroke="#2dd4bf" stroke-width="2"/><path d="M22.9 19.1 L20.7 9.4" stroke="#2dd4bf" stroke-width="2"/><path d="M27.1 20.1 L33.4 12.3" stroke="#2dd4bf" stroke-width="2"/></g></svg><div class="bt">monolith-to-eks/</div></div>
         <h3>Monolith to microservices on EKS</h3>
         <p><span class="k">problem</span> Legacy monolithic apps that were hard to scale and slow to change.</p>
         <p><span class="k">built</span> Broke them into Dockerised microservices and led the migration onto Amazon EKS.</p>
@@ -465,7 +558,7 @@
         <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">EKS</span></div>
       </div>
       <div class="build">
-        <div class="bt">ci-cd-acceleration/</div>
+        <div class="bhead"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><g><animateTransform attributeName="transform" type="rotate" from="0 24 24" to="360 24 24" dur="3s" repeatCount="indefinite"/><path d="M36 24a12 12 0 0 1-21 8" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/><path d="M12 24a12 12 0 0 1 21-8" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linecap="round"/><path d="M33 11v5h-5" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linecap="round"/><path d="M15 37v-5h5" fill="none" stroke="#2dd4bf" stroke-width="2.4" stroke-linecap="round"/></g></svg><div class="bt">ci-cd-acceleration/</div></div>
         <h3>Faster, zero-downtime releases</h3>
         <p><span class="k">problem</span> Slow, manual releases for high-traffic applications.</p>
         <p><span class="k">built</span> Jenkins and GitLab CI/CD pipelines that build and ship Docker images, with GitOps delivery through Argo CD and Flux CD.</p>
@@ -473,7 +566,7 @@
         <div class="tags"><span class="tag">Jenkins</span><span class="tag">GitLab CI</span><span class="tag">Argo CD</span><span class="tag">Flux CD</span></div>
       </div>
       <div class="build">
-        <div class="bt">devsecops-pipeline/</div>
+        <div class="bhead"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l14 5v11c0 9-6 16-14 20-8-4-14-11-14-20V11z" fill="none" stroke="#2dd4bf" stroke-width="2"/><path d="M17 24l5 5 9-10" fill="none" stroke="#3ddc84" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="22" stroke-dashoffset="22"><animate attributeName="stroke-dashoffset" values="22;0;0;22" keyTimes="0;.35;.85;1" dur="2.6s" repeatCount="indefinite"/></path><line x1="12" x2="36" y1="12" y2="12" stroke="#ff6b6b" stroke-opacity=".7"><animate attributeName="y1" values="10;38;10" dur="2.6s" repeatCount="indefinite"/><animate attributeName="y2" values="10;38;10" dur="2.6s" repeatCount="indefinite"/></line></svg><div class="bt">devsecops-pipeline/</div></div>
         <h3>Security built into every release</h3>
         <p><span class="k">problem</span> Vulnerabilities found late, after code had already shipped.</p>
         <p><span class="k">built</span> Secret scanning, SAST (Semgrep, SonarQube), GitLab DAST and Trivy image scanning inside the pipeline. I then worked with developers to fix the findings.</p>
@@ -481,7 +574,7 @@
         <div class="tags"><span class="tag">Semgrep</span><span class="tag">SonarQube</span><span class="tag">DAST</span><span class="tag">Trivy</span></div>
       </div>
       <div class="build">
-        <div class="bt">observability-stack/</div>
+        <div class="bhead"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40H40M8 40V8" stroke="#4a5a6b" stroke-width="2"/><polyline points="10,34 17,26 23,30 30,16 38,20" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="50" stroke-dashoffset="50"><animate attributeName="stroke-dashoffset" values="50;0;0" keyTimes="0;.6;1" dur="2.4s" repeatCount="indefinite"/></polyline><circle cx="30" cy="16" r="2.6" fill="#ff6b6b"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.5;.7;1" dur="2.4s" repeatCount="indefinite"/></circle></svg><div class="bt">observability-stack/</div></div>
         <h3>Monitoring that catches issues first</h3>
         <p><span class="k">problem</span> Incidents noticed too late, with logs and metrics scattered across tools.</p>
         <p><span class="k">built</span> Unified monitoring, logging and alerting across ELK (Kibana), CloudWatch, Prometheus, Grafana and Loki.</p>
@@ -489,7 +582,7 @@
         <div class="tags"><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Loki</span><span class="tag">ELK</span></div>
       </div>
       <div class="build">
-        <div class="bt">aws-cost-optimisation/</div>
+        <div class="bhead"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="14" width="7" height="26" rx="1.5" fill="#2dd4bf" fill-opacity=".7"><animate attributeName="height" values="26;20;26" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="14;20;14" dur="3s" repeatCount="indefinite"/></rect><rect x="20" y="18" width="7" height="22" rx="1.5" fill="#2dd4bf" fill-opacity=".7"><animate attributeName="height" values="22;14;22" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="18;26;18" dur="3s" repeatCount="indefinite"/></rect><rect x="30" y="22" width="7" height="18" rx="1.5" fill="#2dd4bf" fill-opacity=".7"><animate attributeName="height" values="18;8;18" dur="3s" repeatCount="indefinite"/><animate attributeName="y" values="22;32;22" dur="3s" repeatCount="indefinite"/></rect><path d="M10 9l13 7 13 6" fill="none" stroke="#3ddc84" stroke-width="2"/><path d="M32 19l4 3-5 1" fill="none" stroke="#3ddc84" stroke-width="2"/></svg><div class="bt">aws-cost-optimisation/</div></div>
         <h3>Cutting the AWS bill</h3>
         <p><span class="k">problem</span> Cloud spend growing faster than the workloads it ran.</p>
         <p><span class="k">built</span> Automated cost optimisation across AWS environments, without trading away reliability.</p>
@@ -497,7 +590,7 @@
         <div class="tags"><span class="tag">AWS</span><span class="tag">Automation</span><span class="tag">FinOps</span></div>
       </div>
       <div class="build">
-        <div class="bt">supply-chain-security/</div>
+        <div class="bhead"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 7l15 8v18l-15 8-15-8V15z" fill="none" stroke="#c49bff" stroke-width="2"/><path d="M9 15l15 8 15-8M24 23v18" fill="none" stroke="#c49bff" stroke-width="2"/><line x1="12" x2="20" y1="21" y2="25" stroke="#3ddc84" stroke-width="1.6" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.8;1" dur="2.4s" begin="0.0s" repeatCount="indefinite"/></line><line x1="12" x2="20" y1="25" y2="29" stroke="#3ddc84" stroke-width="1.6" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.8;1" dur="2.4s" begin="0.3s" repeatCount="indefinite"/></line><line x1="12" x2="20" y1="29" y2="33" stroke="#3ddc84" stroke-width="1.6" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.2;.8;1" dur="2.4s" begin="0.6s" repeatCount="indefinite"/></line></svg><div class="bt">supply-chain-security/</div></div>
         <h3>Secure software supply chain</h3>
         <p><span class="k">problem</span> No clear view of what went into each release, and secrets handled loosely.</p>
         <p><span class="k">built</span> Anchore Grype scanning in CI/CD, HashiCorp Vault for secrets, and an SBOM for every production release.</p>
@@ -505,7 +598,7 @@
         <div class="tags"><span class="tag">Grype</span><span class="tag">Vault</span><span class="tag">SBOM</span></div>
       </div>
       <div class="build">
-        <div class="bt">terraform-modules/</div>
+        <div class="bhead"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="28" width="11" height="11" rx="2" fill="#c49bff" fill-opacity=".25" stroke="#c49bff" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.10;.9;1" dur="3.2s" repeatCount="indefinite"/></rect><rect x="24" y="28" width="11" height="11" rx="2" fill="#c49bff" fill-opacity=".25" stroke="#c49bff" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.22;.9;1" dur="3.2s" repeatCount="indefinite"/></rect><rect x="17" y="15" width="11" height="11" rx="2" fill="#c49bff" fill-opacity=".25" stroke="#c49bff" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.34;.9;1" dur="3.2s" repeatCount="indefinite"/></rect><rect x="31" y="15" width="11" height="11" rx="2" fill="#c49bff" fill-opacity=".25" stroke="#c49bff" opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.46;.9;1" dur="3.2s" repeatCount="indefinite"/></rect></svg><div class="bt">terraform-modules/</div></div>
         <h3>Reusable Terraform module library</h3>
         <p><span class="k">problem</span> Hand-built AWS environments that drifted apart over time.</p>
         <p><span class="k">built</span> Reusable Terraform modules and templates for standard AWS environments: VPC, security groups, load balancers, ECS and EKS.</p>
@@ -513,7 +606,7 @@
         <div class="tags"><span class="tag">Terraform</span><span class="tag">VPC</span><span class="tag">ALB/NLB</span></div>
       </div>
       <div class="build">
-        <div class="bt">uptime-sla/</div>
+        <div class="bhead"><svg class="aico" viewBox="0 0 48 48" aria-hidden="true"><polyline points="4,26 14,26 18,16 24,36 29,22 32,26 44,26" fill="none" stroke="#3ddc84" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"><animate attributeName="stroke-dashoffset" values="70;0;-70" dur="1.8s" repeatCount="indefinite"/></polyline></svg><div class="bt">uptime-sla/</div></div>
         <h3>24x7x365 uptime operations</h3>
         <p><span class="k">problem</span> Business-critical servers on a round-the-clock uptime SLA.</p>
         <p><span class="k">built</span> Ran AWS (EC2, S3, RDS, Route 53, IAM) and Linux fleets, with Bash automation, patch management and Tier-3 incident support.</p>
@@ -527,6 +620,8 @@
   <section id="experience" class="reveal">
     <div class="cmd"><span class="u">rishab@devops</span>:<span class="p">~/career</span>$ <b>git log --graph --decorate</b></div>
     <h2>Experience</h2>
+    <p class="lede">My career, newest first, shown as a git history. Each "commit" is a role; <b>HEAD</b> is where I am today.</p>
+    <div class="win tlwin"><div class="win-body"><svg class="tl tl-h" viewBox="0 0 1000 150" role="img" aria-label="Career timeline from Network Executive in 2018 to Lead DevOps Engineer in 2023 and today." font-family="JetBrains Mono, monospace"><line x1="60" y1="80" x2="940" y2="80" stroke="#1e2935" stroke-width="4"/><line x1="60" y1="80" x2="940" y2="80" stroke="#3ddc84" stroke-width="4" stroke-dasharray="880" stroke-dashoffset="880"><animate attributeName="stroke-dashoffset" values="880;0;0" keyTimes="0;.45;1" dur="7s" repeatCount="indefinite"/></line><circle r="5" fill="#fff"><animateMotion path="M60 80 H940" dur="7s" keyTimes="0;.45;1" keyPoints="0;1;1" calcMode="linear" repeatCount="indefinite"/></circle><circle cx="110" cy="80" r="10" fill="#0a0e13" stroke="#f5b84a" stroke-width="3"/><circle cx="110" cy="80" r="4" fill="#f5b84a"><animate attributeName="r" values="4;5;4" dur="2s" begin="0.0s" repeatCount="indefinite"/></circle><text x="110" y="42" fill="#d6e1ec" font-size="17" font-weight="700" text-anchor="middle">Network Executive</text><text x="110" y="118" fill="#f5b84a" font-size="15" text-anchor="middle">2018</text><text x="110" y="139" fill="#7d8fa3" font-size="13" text-anchor="middle">networks</text><circle cx="370" cy="80" r="10" fill="#0a0e13" stroke="#f5b84a" stroke-width="3"/><circle cx="370" cy="80" r="4" fill="#f5b84a"><animate attributeName="r" values="4;5;4" dur="2s" begin="0.4s" repeatCount="indefinite"/></circle><text x="370" y="42" fill="#d6e1ec" font-size="17" font-weight="700" text-anchor="middle">Linux Server Admin</text><text x="370" y="118" fill="#f5b84a" font-size="15" text-anchor="middle">2020</text><text x="370" y="139" fill="#7d8fa3" font-size="13" text-anchor="middle">servers + AWS</text><circle cx="630" cy="80" r="10" fill="#0a0e13" stroke="#f5b84a" stroke-width="3"/><circle cx="630" cy="80" r="4" fill="#f5b84a"><animate attributeName="r" values="4;5;4" dur="2s" begin="0.8s" repeatCount="indefinite"/></circle><text x="630" y="42" fill="#d6e1ec" font-size="17" font-weight="700" text-anchor="middle">Linux & Cloud Admin</text><text x="630" y="118" fill="#f5b84a" font-size="15" text-anchor="middle">2021</text><text x="630" y="139" fill="#7d8fa3" font-size="13" text-anchor="middle">24x7 SLA</text><circle cx="890" cy="80" r="13" fill="#0a0e13" stroke="#3ddc84" stroke-width="3"/><circle cx="890" cy="80" r="5" fill="#3ddc84"><animate attributeName="r" values="5;7;5" dur="2s" begin="1.2000000000000002s" repeatCount="indefinite"/></circle><circle cx="890" cy="80" r="13" fill="none" stroke="#3ddc84"><animate attributeName="r" values="13;26" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.8s" repeatCount="indefinite"/></circle><text x="890" y="42" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">Lead DevOps Engineer</text><text x="890" y="118" fill="#3ddc84" font-size="15" text-anchor="middle">2023 → now</text><text x="890" y="139" fill="#7d8fa3" font-size="13" text-anchor="middle">multi-region EKS</text></svg><svg class="tl tl-v" viewBox="0 0 340 330" role="img" aria-label="Career timeline from Network Executive in 2018 to Lead DevOps Engineer in 2023 and today." font-family="JetBrains Mono, monospace"><line x1="30" y1="290" x2="30" y2="30" stroke="#1e2935" stroke-width="4"/><line x1="30" y1="290" x2="30" y2="30" stroke="#3ddc84" stroke-width="4" stroke-dasharray="260" stroke-dashoffset="260"><animate attributeName="stroke-dashoffset" values="260;0;0" keyTimes="0;.45;1" dur="7s" repeatCount="indefinite"/></line><circle cx="30" cy="290" r="9" fill="#0a0e13" stroke="#f5b84a" stroke-width="3"/><circle cx="30" cy="290" r="4" fill="#f5b84a"/><text x="56" y="284" fill="#fff" font-size="16" font-weight="700">Network Executive</text><text x="56" y="305" fill="#f5b84a" font-size="13">2018 <tspan fill="#7d8fa3">· networks</tspan></text><circle cx="30" cy="204" r="9" fill="#0a0e13" stroke="#f5b84a" stroke-width="3"/><circle cx="30" cy="204" r="4" fill="#f5b84a"/><text x="56" y="198" fill="#fff" font-size="16" font-weight="700">Linux Server Admin</text><text x="56" y="219" fill="#f5b84a" font-size="13">2020 <tspan fill="#7d8fa3">· servers + AWS</tspan></text><circle cx="30" cy="118" r="9" fill="#0a0e13" stroke="#f5b84a" stroke-width="3"/><circle cx="30" cy="118" r="4" fill="#f5b84a"/><text x="56" y="112" fill="#fff" font-size="16" font-weight="700">Linux & Cloud Admin</text><text x="56" y="133" fill="#f5b84a" font-size="13">2021 <tspan fill="#7d8fa3">· 24x7 SLA</tspan></text><circle cx="30" cy="32" r="12" fill="#0a0e13" stroke="#3ddc84" stroke-width="3"/><circle cx="30" cy="32" r="4" fill="#3ddc84"/><circle cx="30" cy="32" r="12" fill="none" stroke="#3ddc84"><animate attributeName="r" values="12;24" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="1.8s" repeatCount="indefinite"/></circle><text x="56" y="26" fill="#fff" font-size="16" font-weight="700">Lead DevOps Engineer</text><text x="56" y="47" fill="#3ddc84" font-size="13">2023 → now <tspan fill="#7d8fa3">· multi-region EKS</tspan></text></svg></div></div>
     <div class="win">
       <div class="win-body log">
         <div class="commit">
@@ -574,6 +669,7 @@
   <section id="skills" class="reveal">
     <div class="cmd"><span class="u">rishab@devops</span>:<span class="p">~</span>$ <b>ls -la ./toolkit</b></div>
     <h2>Toolkit</h2>
+    <p class="lede">The tools I use in production, grouped by what they're for.</p>
     <div class="win">
       <div class="win-body skills">
         <div class="f" style="margin-bottom:6px">total 8</div>
@@ -593,6 +689,7 @@
   <section id="shell" class="reveal">
     <div class="cmd"><span class="u">rishab@devops</span>:<span class="p">~</span>$ <b>./interactive-shell</b></div>
     <h2>Try the shell</h2>
+    <p class="lede">A working mini-terminal. Type a command (start with <code class="c">help</code>) to explore this site, or <code class="c">cd work</code> to jump to a section.</p>
     <div class="win term">
       <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="title">visitor@rishab-portfolio: ~ (bash)</span></div>
       <div class="win-body" id="termBody">
@@ -640,6 +737,7 @@
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){ document.querySelectorAll('svg').forEach(function(v){ try{ v.pauseAnimations(); }catch(e){} }); }
   document.getElementById('yr').textContent = new Date().getFullYear();
 
   /* boot log */
